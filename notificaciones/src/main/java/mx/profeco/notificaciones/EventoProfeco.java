@@ -2,7 +2,6 @@ package mx.profeco.notificaciones;
 
 import java.time.LocalDateTime;
 
-/** Contrato compartido con los productores de la API; los IDs pueden no aplicar. */
 public record EventoProfeco(Tipo tipo, String mensaje, Long tiendaId, Long productoId,
                             LocalDateTime fecha) {
     public enum Tipo { OFERTA_PUBLICADA, REPORTE_CREADO, MULTA_APLICADA }
