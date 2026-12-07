@@ -1,0 +1,2 @@
+# Compatibilidad con comandos anteriores. No carga ni modifica datos.
+services: {}

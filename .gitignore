@@ -3,3 +3,8 @@
 .vscode/
 .env
 *.log
+
+**/node_modules/
+pwa/dist/
+.tools/
+**/*.tsbuildinfo

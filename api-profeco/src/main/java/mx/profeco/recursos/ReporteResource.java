@@ -1,4 +1,6 @@
 package mx.profeco.recursos;
+import mx.profeco.seguridad.Acceso;
+import mx.profeco.seguridad.UsuarioActual;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -26,39 +28,48 @@ import mx.profeco.mensajeria.EventoPublisher;
 public class ReporteResource {
     @Inject
     EventoPublisher publisher;
+    @Inject UsuarioActual actual;
 
     @GET
     public List<Reporte> listar(@QueryParam("tiendaId") Long tiendaId) {
-        if (tiendaId != null) {
-            return Reporte.list("tiendaId", tiendaId);
+        if (actual.es("CONSUMIDOR")) return tiendaId == null ? Reporte.list("consumidorId", actual.id())
+                : Reporte.list("consumidorId = ?1 and tiendaId = ?2", actual.id(), tiendaId);
+        if (actual.es("ADMIN_TIENDA")) {
+            if (tiendaId != null) { actual.tienda(tiendaId); return Reporte.list("tiendaId", tiendaId); }
+            return actual.tiendas().isEmpty() ? List.of() : Reporte.list("tiendaId in ?1", actual.tiendas());
         }
-        return Reporte.listAll();
+        return tiendaId == null ? Reporte.listAll() : Reporte.list("tiendaId", tiendaId);
     }
 
     @POST
+    @Acceso("CONSUMIDOR")
     @Transactional
     public Response crear(ReporteRequest datos) {
         if (datos == null || datos.motivo == null) {
             return error(Response.Status.BAD_REQUEST, "Envía el motivo del reporte");
         }
-        if (datos.consumidorId == null || datos.tiendaId == null) {
+        actual.consumidor(datos.consumidorId);
+        if (datos.tiendaId == null || datos.tiendaId <= 0) {
             return error(Response.Status.BAD_REQUEST, "Envía consumidorId y tiendaId");
         }
 
+        if (mx.profeco.entidades.Tienda.findById(datos.tiendaId) == null) return error(Response.Status.NOT_FOUND, "La tienda no existe");
+        if (datos.productoId != null && mx.profeco.entidades.Producto.findById(datos.productoId) == null) return error(Response.Status.NOT_FOUND, "El producto no existe");
+        if (datos.descripcion != null && datos.descripcion.length() > 500) return error(Response.Status.BAD_REQUEST, "La descripción admite hasta 500 caracteres");
         Reporte reporte = new Reporte(datos.motivo, datos.descripcion,
-                datos.consumidorId, datos.tiendaId, datos.productoId);
+                actual.id(), datos.tiendaId, datos.productoId);
         reporte.persist();
 
-        String mensaje = "Reporte creado por consumidor " + datos.consumidorId
-                + " contra tienda " + datos.tiendaId;
+        String mensaje = "Nuevo reporte de inconsistencia contra tienda " + datos.tiendaId;
         EventoProfeco evento = new EventoProfeco(EventoProfeco.REPORTE_CREADO, mensaje,
                 datos.tiendaId, datos.productoId);
-        publisher.publicar(evento);
+        publisher.publicar(evento.paraConsumidor(actual.id()));
 
         return Response.status(Response.Status.CREATED).entity(reporte).build();
     }
 
     @PATCH
+    @Acceso("AGENTE_PROFECO")
     @Path("/{id}/estado")
     @Transactional
     public Response actualizarEstado(@PathParam("id") Long id, EstadoReporteRequest datos) {
@@ -71,10 +82,11 @@ public class ReporteResource {
             return error(Response.Status.NOT_FOUND, "No existe el reporte " + id);
         }
 
+        if (datos.agenteId != null && datos.agenteId.longValue() != actual.id()) throw UsuarioActual.error(403, "No puedes suplantar a otro agente");
         reporte.setEstado(datos.estado);
-        if (datos.agenteId != null) {
-            reporte.setAgenteId(datos.agenteId);
-        }
+        reporte.setAgenteId(actual.id());
+        publisher.publicar(new EventoProfeco("REPORTE_ACTUALIZADO", "El reporte #" + id + " cambió a " + datos.estado,
+                reporte.getTiendaId(), reporte.getProductoId()).paraConsumidor(reporte.getConsumidorId()));
 
         return Response.ok(reporte).build();
     }

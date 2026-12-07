@@ -1,17 +1,14 @@
 package mx.profeco.notificaciones;
-
 import java.time.LocalDateTime;
-
-public record EventoProfeco(Tipo tipo, String mensaje, Long tiendaId, Long productoId,
-                            LocalDateTime fecha) {
-    public enum Tipo { OFERTA_PUBLICADA, REPORTE_CREADO, MULTA_APLICADA }
-
+import java.util.*;
+public record EventoProfeco(String eventoId, Tipo tipo, String mensaje, Long tiendaId, Long productoId,
+                            LocalDateTime fecha, List<Long> destinatarios) {
+    public enum Tipo { OFERTA_PUBLICADA, REPORTE_CREADO, REPORTE_ACTUALIZADO, MULTA_APLICADA }
     public EventoProfeco {
-        if (tipo == null || mensaje == null || mensaje.isBlank() || fecha == null) {
-            throw new IllegalArgumentException("tipo, mensaje no vacío y fecha son obligatorios");
-        }
-        if ((tiendaId != null && tiendaId <= 0) || (productoId != null && productoId <= 0)) {
-            throw new IllegalArgumentException("Los identificadores deben ser positivos");
-        }
+        UUID.fromString(Objects.requireNonNull(eventoId));
+        if (tipo == null || mensaje == null || mensaje.isBlank() || mensaje.length() > 1000 || fecha == null
+            || destinatarios == null || destinatarios.stream().anyMatch(id -> id == null || id <= 0))
+            throw new IllegalArgumentException("Evento o destinatarios inválidos");
+        destinatarios = destinatarios.stream().distinct().toList();
     }
 }

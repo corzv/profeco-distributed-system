@@ -1,4 +1,6 @@
 package mx.profeco.recursos;
+import mx.profeco.seguridad.Acceso;
+import mx.profeco.seguridad.UsuarioActual;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -25,9 +27,15 @@ import mx.profeco.mensajeria.EventoPublisher;
 public class MultaResource {
     @Inject
     EventoPublisher publisher;
+    @Inject UsuarioActual actual;
 
     @GET
+    @Acceso({"ADMIN_TIENDA", "AGENTE_PROFECO"})
     public List<Multa> listar(@QueryParam("tiendaId") Long tiendaId) {
+        if (actual.es("ADMIN_TIENDA")) {
+            if (tiendaId != null) { actual.tienda(tiendaId); return Multa.list("tiendaId", tiendaId); }
+            return actual.tiendas().isEmpty() ? List.of() : Multa.list("tiendaId in ?1", actual.tiendas());
+        }
         if (tiendaId != null) {
             return Multa.list("tiendaId", tiendaId);
         }
@@ -35,29 +43,36 @@ public class MultaResource {
     }
 
     @POST
+    @Acceso("AGENTE_PROFECO")
     @Transactional
     public Response crear(MultaRequest datos) {
         if (datos == null || datos.tiendaId == null) {
             return error(Response.Status.BAD_REQUEST, "Envía tiendaId");
         }
-        if (datos.monto == null || datos.monto <= 0) {
+        if (datos.monto == null || !Double.isFinite(datos.monto) || datos.monto <= 0) {
             return error(Response.Status.BAD_REQUEST, "El monto debe ser mayor a 0");
         }
-        if (datos.motivo == null || datos.motivo.isBlank()) {
+        if (datos.motivo == null || datos.motivo.isBlank() || datos.motivo.length() > 500) {
             return error(Response.Status.BAD_REQUEST, "Envía el motivo de la multa");
         }
 
+        if (datos.agenteId != null && datos.agenteId.longValue() != actual.id()) throw UsuarioActual.error(403, "No puedes suplantar a otro agente");
+        if (mx.profeco.entidades.Tienda.findById(datos.tiendaId) == null) return error(Response.Status.NOT_FOUND, "La tienda no existe");
         // Si viene reporteId, validar que exista y marcarlo como resuelto
         if (datos.reporteId != null) {
             Reporte reporte = Reporte.findById(datos.reporteId);
             if (reporte == null) {
                 return error(Response.Status.NOT_FOUND, "No existe el reporte " + datos.reporteId);
             }
+            if (!reporte.getTiendaId().equals(datos.tiendaId)) return error(Response.Status.BAD_REQUEST, "El reporte no corresponde a esa tienda");
             reporte.setEstado(EstadoReporte.RESUELTO);
+            reporte.setAgenteId(actual.id());
+            publisher.publicar(new EventoProfeco("REPORTE_ACTUALIZADO", "El reporte #" + reporte.getId() + " fue resuelto",
+                    reporte.getTiendaId(), reporte.getProductoId()).paraConsumidor(reporte.getConsumidorId()));
         }
 
         Multa multa = new Multa(datos.monto, datos.motivo, datos.tiendaId,
-                datos.agenteId, datos.reporteId);
+                actual.id(), datos.reporteId);
         multa.persist();
 
         String mensaje = "Multa de $" + datos.monto + " aplicada a tienda " + datos.tiendaId;

@@ -24,6 +24,17 @@ public class EventoPublisher {
     Event<EventoProfeco> eventoConfirmado;
 
     public void publicar(EventoProfeco evento) {
+        java.util.Set<Long> ids = new java.util.TreeSet<>();
+        if (EventoProfeco.OFERTA_PUBLICADA.equals(evento.getTipo())) {
+            mx.profeco.entidades.Consumidor.<mx.profeco.entidades.Consumidor>listAll().forEach(u -> ids.add(u.id));
+        } else {
+            mx.profeco.entidades.AgenteProfeco.<mx.profeco.entidades.AgenteProfeco>listAll().forEach(u -> ids.add(u.id));
+            mx.profeco.entidades.AdminTienda.<mx.profeco.entidades.AdminTienda>listAll().stream()
+                .filter(u -> u.tiendas.stream().anyMatch(t -> t.getId().equals(evento.getTiendaId())))
+                .forEach(u -> ids.add(u.id));
+            if (evento.getConsumidorId() != null) ids.add(evento.getConsumidorId());
+        }
+        evento.setDestinatarios(java.util.List.copyOf(ids));
         eventoConfirmado.fire(evento);
     }
 

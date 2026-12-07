@@ -42,6 +42,7 @@ public class Tienda extends PanacheEntityBase {
         this.nombre = nombre;
         this.direccion = direccion;
         this.cadena = cadena;
+        this.tipoEstablecimiento = tipoEstablecimiento;
     }
 
     public Long getId() {return id;}

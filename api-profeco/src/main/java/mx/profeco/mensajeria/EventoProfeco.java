@@ -8,6 +8,9 @@ public class EventoProfeco {
     public static final String REPORTE_CREADO = "REPORTE_CREADO";
     public static final String MULTA_APLICADA = "MULTA_APLICADA";
 
+    private String eventoId = java.util.UUID.randomUUID().toString();
+    private java.util.List<Long> destinatarios = java.util.List.of();
+    private Long consumidorId;
     private String tipo;
     private String mensaje;
     private Long tiendaId;
@@ -25,6 +28,12 @@ public class EventoProfeco {
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
         this.fecha = LocalDateTime.now().format(formato);
     }
+
+    public String getEventoId() { return eventoId; }
+    public java.util.List<Long> getDestinatarios() { return destinatarios; }
+    public void setDestinatarios(java.util.List<Long> ids) { destinatarios = java.util.List.copyOf(ids); }
+    @com.fasterxml.jackson.annotation.JsonIgnore public Long getConsumidorId() { return consumidorId; }
+    public EventoProfeco paraConsumidor(Long id) { consumidorId = id; return this; }
 
     public String getTipo() {
         return tipo;

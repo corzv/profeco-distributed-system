@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/target
+pwa/dist
+.env
+**/evidencias
+**/Evidencias
+.tools

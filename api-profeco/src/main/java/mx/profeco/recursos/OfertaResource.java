@@ -1,4 +1,6 @@
 package mx.profeco.recursos;
+import mx.profeco.seguridad.Acceso;
+import mx.profeco.seguridad.UsuarioActual;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -25,6 +27,7 @@ import mx.profeco.mensajeria.EventoPublisher;
 public class OfertaResource {
     @Inject
     EventoPublisher publisher;
+    @Inject UsuarioActual actual;
 
     @GET
     public List<Oferta> vigentes() {
@@ -40,15 +43,17 @@ public class OfertaResource {
     }
 
     @POST
+    @Acceso("ADMIN_TIENDA")
     @Transactional
     public Response publicar(OfertaRequest datos) {
         if (datos == null || datos.tiendaId == null || datos.productoId == null) {
             return error(Response.Status.BAD_REQUEST, "Envía tiendaId y productoId");
         }
-        if (datos.descripcion == null || datos.descripcion.isBlank()) {
+        actual.tienda(datos.tiendaId);
+        if (datos.descripcion == null || datos.descripcion.isBlank() || datos.descripcion.length() > 200) {
             return error(Response.Status.BAD_REQUEST, "Envía una descripción");
         }
-        if (datos.precioOferta == null || datos.precioOferta <= 0) {
+        if (datos.precioOferta == null || !Double.isFinite(datos.precioOferta) || datos.precioOferta <= 0) {
             return error(Response.Status.BAD_REQUEST, "El precio de oferta debe ser mayor a 0");
         }
         if (datos.fechaInicio == null || datos.fechaFin == null) {

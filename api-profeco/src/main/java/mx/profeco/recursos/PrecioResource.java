@@ -1,4 +1,6 @@
 package mx.profeco.recursos;
+import mx.profeco.seguridad.Acceso;
+import mx.profeco.seguridad.UsuarioActual;
 
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.Consumes;
@@ -17,13 +19,16 @@ import mx.profeco.entidades.Tienda;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class PrecioResource {
+    @jakarta.inject.Inject UsuarioActual actual;
     @POST
+    @Acceso("ADMIN_TIENDA")
     @Transactional
     public Response registrar(PrecioRequest datos) {
         if (datos == null || datos.tiendaId == null || datos.productoId == null) {
             return error(Response.Status.BAD_REQUEST, "Envía tiendaId y productoId");
         }
-        if (datos.monto == null || datos.monto <= 0) {
+        actual.tienda(datos.tiendaId);
+        if (datos.monto == null || !Double.isFinite(datos.monto) || datos.monto <= 0) {
             return error(Response.Status.BAD_REQUEST, "El monto debe ser mayor a 0");
         }
 
