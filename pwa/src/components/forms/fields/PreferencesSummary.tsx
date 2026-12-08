@@ -17,9 +17,9 @@ export default function PreferencesSummary({ user, prefs }: Props) {
         dispositivo. No modifica precios, ofertas ni reportes.
       </div>
       <p>
-        {prefs.favoritosProductos.length} productos favoritos ·{" "}
-        {prefs.favoritosTiendas.length} tiendas · {prefs.lista.length} productos
-        en tu lista
+        {prefs.favoritosProductos.length} productos favoritos,{" "}
+        {prefs.favoritosTiendas.length} tiendas y {prefs.lista.length} productos
+        en tu lista.
       </p>
     </>
   );

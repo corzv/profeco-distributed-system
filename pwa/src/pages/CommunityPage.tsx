@@ -70,7 +70,7 @@ export default function CommunityPage({
             .map((r) => (
               <article className="review" key={r.id}>
                 <div>
-                  <span className="mini-avatar">C{r.consumidorId}</span>
+                  <span className="mini-avatar" aria-hidden="true">C</span>
                   <strong>Consumidor #{r.consumidorId}</strong>
                   <small>{date(r.fecha)}</small>
                 </div>
@@ -107,7 +107,7 @@ export default function CommunityPage({
                 <Badge value={s.estado} />
                 <p>{s.descripcion}</p>
                 <small>
-                  Consumidor #{s.consumidorId} · {date(s.fecha)}
+                  Consumidor #{s.consumidorId}, {date(s.fecha)}
                 </small>
               </article>
             ))}

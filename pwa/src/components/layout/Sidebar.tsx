@@ -24,10 +24,10 @@ export default function Sidebar({
           <ShoppingBag size={25} />
         </span>
         <span>
-          profeco<span className="brand-sub">DE TU LADO, SIEMPRE.</span>
+          profeco<span className="brand-sub">De tu lado, siempre</span>
         </span>
       </a>
-      <div className="workspace-label">TU ESPACIO DE CONSUMO</div>
+      <div className="workspace-label">Tu espacio de consumo</div>
       <nav aria-label="Navegación principal">
         {nav.map((n) => (
           <button
@@ -52,7 +52,7 @@ export default function Sidebar({
           Ayuda y orientación
         </button>
         <div className="academic">
-          Proyecto académico · Sistemas Distribuidos
+          Proyecto académico de Sistemas Distribuidos
         </div>
       </div>
     </aside>

@@ -15,7 +15,7 @@ export default function ProductSelect({ optional = false, products }: Props) {
         </option>
         {products.map((p) => (
           <option key={p.id} value={p.id}>
-            {p.nombre} · {p.presentacion}
+            {p.nombre} ({p.presentacion})
           </option>
         ))}
       </select>

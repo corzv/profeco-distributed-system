@@ -16,8 +16,8 @@ export default function ProfileFields({ cuenta, profile, openForm }: Props) {
           : cuenta.rol === "ADMIN_TIENDA"
             ? "Administrador de tienda"
             : "Agente Profeco"}{" "}
-        · Cuenta #{cuenta.id}
-        {cuenta.numeroEmpleado ? " · Empleado " + cuenta.numeroEmpleado : ""}
+        (cuenta #{cuenta.id}
+        {cuenta.numeroEmpleado ? ", empleado " + cuenta.numeroEmpleado : ""})
       </div>
       <label>
         Nombre

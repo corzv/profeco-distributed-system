@@ -41,7 +41,7 @@ export default function CatalogPage({
       <div className="section-heading">
         <div>
           <span className="eyebrow">
-            {view === "favoritos" ? "A TU GUSTO" : "DECIDE CON INFORMACIÓN"}
+            {view === "favoritos" ? "A tu gusto" : "Decide con información"}
           </span>
           <h2>
             {view === "favoritos"

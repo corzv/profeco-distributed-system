@@ -19,7 +19,7 @@ export default function HomeHero({
       <section className="hero">
         <div className="hero-copy">
           <span className="hero-kicker">
-            <span /> INFORMACIÓN QUE CUIDA TU BOLSILLO
+            <span /> Información que cuida tu bolsillo
           </span>
           <h2>
             Compra mejor.
