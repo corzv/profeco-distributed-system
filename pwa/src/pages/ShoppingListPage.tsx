@@ -73,7 +73,7 @@ export default function ShoppingListPage({
                       {p?.nombre ?? `Producto #${item.productoId}`}
                     </strong>
                     <small>
-                      {p?.presentacion} ·{" "}
+                      {p?.presentacion},{" "}
                       {price === undefined
                         ? "Sin precio disponible"
                         : `${money(price)} por unidad`}
@@ -145,7 +145,7 @@ export default function ShoppingListPage({
           )}
         </section>
         <aside className="summary-card">
-          <span className="eyebrow">COMPRA CON UN PLAN</span>
+          <span className="eyebrow">Compra con un plan</span>
           <h3>Tu presupuesto estimado</h3>
           <strong className="total">
             {money(listTotal(prefs.lista, d.precios))}

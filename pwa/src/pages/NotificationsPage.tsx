@@ -9,7 +9,7 @@ Tag,
 import { useState } from "react";
 import Empty from "../components/ui/Empty";
 import type { useNotifications } from "../hooks/useNotifications";
-import { pushSupported } from "../push";
+import { pushBlockedReason } from "../push";
 import { date,title } from "../utils/presentation";
 
 interface Props {
@@ -66,18 +66,20 @@ export default function NotificationsPage({ notifications, shopName }: Props) {
         estás desconectado. La lectura se sincroniza entre tus dispositivos.
       </div>
       <div className="section-actions">
-        <p>Recibe avisos incluso con la PWA cerrada.</p>
+        <p>
+          {pushBlockedReason() ?? "Recibe avisos en este dispositivo aunque la app esté cerrada."}
+        </p>
         <button
           className="secondary"
-          disabled={pushBusy || !pushSupported()}
+          disabled={pushBusy || (!pushActive && pushBlockedReason() !== null)}
           onClick={() => void togglePush()}
         >
           <Bell size={17} />
           {pushBusy
             ? "Configurando…"
             : pushActive
-              ? "Desactivar Web Push"
-              : "Activar Web Push"}
+              ? "Desactivar notificaciones"
+              : "Activar notificaciones"}
         </button>
       </div>
       <section className="panel">
@@ -102,7 +104,7 @@ export default function NotificationsPage({ notifications, shopName }: Props) {
                 <h3>{n.mensaje}</h3>
                 <small>
                   {date(n.fecha)}
-                  {n.tiendaId ? ` · ${shopName(n.tiendaId)}` : ""}
+                  {n.tiendaId ? ` en ${shopName(n.tiendaId)}` : ""}
                 </small>
               </div>
               <button

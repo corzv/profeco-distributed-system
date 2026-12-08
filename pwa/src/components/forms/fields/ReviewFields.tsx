@@ -29,7 +29,7 @@ export default function ReviewFields({
         <select name="puntuacion" required defaultValue="5">
           {[5, 4, 3, 2, 1].map((n) => (
             <option key={n} value={n}>
-              {"★".repeat(n)} · {n} de 5
+              {"★".repeat(n)} ({n} de 5)
             </option>
           ))}
         </select>

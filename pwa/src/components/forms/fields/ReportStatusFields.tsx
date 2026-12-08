@@ -9,7 +9,7 @@ interface Props {
 export default function ReportStatusFields({ reportId, d }: Props) {
   return (
     <>
-      <p>Reporte REP-{reportId}</p>
+      <p>Reporte REP-{String(reportId).padStart(4, "0")}</p>
       <label>
         Nuevo estado
         <select

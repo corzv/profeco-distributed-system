@@ -44,7 +44,7 @@ export default function ProductCard({
       </div>
       <div className="product-info">
         <p className="eyebrow">
-          {p.marca} · {p.presentacion}
+          {p.marca}, {p.presentacion}
         </p>
         <h3>{p.nombre}</h3>
         <div className="price-line">

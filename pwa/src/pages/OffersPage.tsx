@@ -42,14 +42,14 @@ export default function OffersPage({
               <ProductArt product={o.producto} />
               <span className="offer-tag">
                 <Tag size={14} />
-                PRECIO ESPECIAL
+                Precio especial
               </span>
             </div>
             <div className="offer-info">
               <span className="eyebrow">{o.tienda.nombre}</span>
               <h3>{o.descripcion}</h3>
               <p>
-                {o.producto.nombre} · {o.producto.presentacion}
+                {o.producto.nombre}, {o.producto.presentacion}
               </p>
               <strong className="offer-price">{money(o.precioOferta)}</strong>
               <p className="muted">

@@ -26,7 +26,7 @@ export default function FineFields({ setStoreId, shops, storeId, d }: Props) {
             .filter((r) => r.tiendaId === storeId && r.estado !== "RESUELTO")
             .map((r) => (
               <option key={r.id} value={r.id}>
-                REP-{r.id} · {title(r.motivo)}
+                REP-{String(r.id).padStart(4, "0")}: {title(r.motivo)}
               </option>
             ))}
         </select>
