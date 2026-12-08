@@ -1,5 +1,5 @@
 {
-  "id": "/", "name": "Profeco · Compra con confianza", "short_name": "Profeco",
+  "id": "/", "name": "Profeco: compra con confianza", "short_name": "Profeco",
   "description": "Compara precios, consulta ofertas y organiza tus compras.",
   "lang": "es-MX", "start_url": "/", "scope": "/", "display": "standalone",
   "background_color": "#f7f8f5", "theme_color": "#173f35",

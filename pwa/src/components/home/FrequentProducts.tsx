@@ -26,7 +26,7 @@ export default function FrequentProducts({ prefs, products, compare }: Props) {
                 if (p) compare(p);
               }}
             >
-              {name} · {count} consultas
+              {name} ({count} consultas)
             </button>
           ))}
       </div>

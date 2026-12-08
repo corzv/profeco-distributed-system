@@ -27,7 +27,7 @@ export default function AuthPage({
           <strong>profeco</strong>
         </a>
         <div className="auth-story-copy">
-          <span className="eyebrow">DE TU LADO, SIEMPRE.</span>
+          <span className="eyebrow">De tu lado, siempre</span>
           <h1>
             Una buena compra
             <br />
@@ -48,7 +48,7 @@ export default function AuthPage({
             </span>
           </div>
         </div>
-        <small>Proyecto académico · Sistemas Distribuidos</small>
+        <small>Proyecto académico de Sistemas Distribuidos</small>
       </section>
       <section className="auth-content">
         <div className="auth-form-card">

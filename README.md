@@ -48,7 +48,7 @@ Se conservan las tres cuentas existentes: consumidor@profeco.local, comercio@pro
 
 Las notificaciones se guardan con Panache en un esquema PostgreSQL independiente llamado `notificaciones`. Cada aviso tiene destinatario y estado de lectura persistentes. El historial es paginado y se recupera al reconectar. RabbitMQ confirma el evento después del commit y las reentregas se deduplican por UUID.
 
-Web Push usa VAPID, suscripciones por usuario y dispositivo y una cola de envíos persistente con reintentos. Las claves se generan una sola vez en PostgreSQL y sobreviven a reinicios. En Avisos, pulsar **Activar Web Push** y autorizar en el navegador. Configurar `VAPID_SUBJECT` con un correo de contacto del equipo. Consulta [docs/notificaciones.md](docs/notificaciones.md) para destinatarios, pruebas y límites.
+Web Push usa VAPID, suscripciones por usuario y dispositivo y una cola de envíos persistente con reintentos. Las claves se generan una sola vez en PostgreSQL y sobreviven a reinicios. En Avisos, pulsar **Activar notificaciones** y autorizar en el navegador. Configurar `VAPID_SUBJECT` con un correo de contacto del equipo. Consulta [docs/notificaciones.md](docs/notificaciones.md) para destinatarios, pruebas y límites.
 
 El publicador de la API continúa enviando después del commit; Transactional Outbox sigue pendiente. Un error anterior a la publicación puede impedir que el evento llegue al microservicio.
 

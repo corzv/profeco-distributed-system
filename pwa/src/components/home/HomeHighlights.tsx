@@ -21,7 +21,7 @@ export default function HomeHighlights({
       <section className="rights-card">
         <ShieldCheck size={30} />
         <div>
-          <span className="eyebrow">TU VOZ IMPORTA</span>
+          <span className="eyebrow">Tu voz importa</span>
           <h3>¿El precio no coincide?</h3>
           <p>Reporta inconsistencias y ayúdanos a cuidar a más consumidores.</p>
           <button

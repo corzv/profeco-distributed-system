@@ -20,7 +20,7 @@ export default function HelpPage({}: Props) {
         ],
         [
           "Avisos también fuera de la aplicación",
-          "Tu bandeja privada y la lectura se guardan en el servidor. Activa Web Push en Avisos para recibir notificaciones con la PWA cerrada; requiere permiso del navegador.",
+          "Tu bandeja privada y la lectura se guardan en el servidor. Pulsa Activar notificaciones en Avisos para recibir notificaciones con la PWA cerrada; requiere permiso del navegador.",
         ],
         [
           "Tu cuenta, tu espacio",

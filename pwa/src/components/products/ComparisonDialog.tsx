@@ -28,7 +28,7 @@ export default function ComparisonDialog({
         <ProductArt product={selected} />
         <div>
           <span className="eyebrow">
-            {selected.marca} · {selected.presentacion}
+            {selected.marca}, {selected.presentacion}
           </span>
           <h3>{selected.nombre}</h3>
           <p>Último precio registrado por establecimiento.</p>

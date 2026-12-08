@@ -21,10 +21,10 @@ El trabajador revisa la cola cada cinco segundos. Reintenta fallos de red, HTTP 
 
 1. Ejecutar docker compose up --build -d desde la raíz. No se borran los datos existentes ni se cargan demos.
 2. Abrir http://localhost:8000 y aplicar la actualización de la PWA si aparece.
-3. Iniciar sesión como consumidor, abrir Avisos y pulsar Activar Web Push. Aceptar el permiso del navegador. Si se deniega, cambiarlo desde los permisos del sitio y volver a activar.
+3. Iniciar sesión como consumidor, abrir Avisos y pulsar Activar notificaciones. Aceptar el permiso del navegador. Si se deniega, cambiarlo desde los permisos del sitio y volver a activar.
 4. Cerrar la pestaña de la PWA. Mantener habilitado el funcionamiento del navegador en segundo plano.
 5. En otro perfil de navegador, iniciar como comercio y publicar una oferta vigente. Debe aparecer un aviso del sistema. Al pulsarlo se abre la bandeja; si la sesión venció, requiere autenticación.
-6. Desactivar Web Push y repetir: la bandeja sigue recibiendo avisos, pero ese dispositivo ya no recibe push.
+6. Pulsar Desactivar notificaciones y repetir: la bandeja sigue recibiendo avisos, pero ese dispositivo ya no recibe push.
 7. Crear un reporte como consumidor. Su autor, los agentes y el comercio involucrado reciben el aviso; otros consumidores no.
 8. Marcar un aviso como leído, recargar y consultar con la misma cuenta desde otro dispositivo: se conserva la lectura. Reiniciar Notificaciones: el historial se conserva.
 

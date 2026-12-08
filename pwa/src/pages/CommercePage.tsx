@@ -159,7 +159,7 @@ export default function CommercePage({
                 </span>
                 <p>{r.comentario}</p>
                 <small>
-                  {date(r.fecha)} · Consumidor #{r.consumidorId}
+                  Consumidor #{r.consumidorId}, {date(r.fecha)}
                 </small>
               </article>
             ))}

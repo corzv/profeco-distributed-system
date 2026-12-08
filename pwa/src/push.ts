@@ -1,5 +1,15 @@
 import { request } from './api';
 export const pushSupported = () => window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+/** Motivo legible por el que este dispositivo no puede activar notificaciones, o null si puede. */
+export function pushBlockedReason(): string | null {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const instalada = window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  if (!window.isSecureContext) return 'Las notificaciones requieren abrir Profeco desde una dirección HTTPS (o localhost).';
+  if (ios && !instalada) return 'En iPhone, agrega Profeco a la pantalla de inicio (Compartir > Agregar a inicio) y ábrelo desde ahí para activar las notificaciones.';
+  if (!pushSupported()) return 'Este navegador no admite notificaciones push.';
+  if (Notification.permission === 'denied') return 'Bloqueaste las notificaciones para este sitio. Permítelas en la configuración del navegador y vuelve aquí.';
+  return null;
+}
 async function registration() {
   const r = await navigator.serviceWorker.getRegistration('/');
   if (!r?.active) throw new Error('Espera a que termine la actualización de la PWA y vuelve a intentarlo.');
@@ -15,7 +25,7 @@ export async function restorePush(user: number) {
   return true;
 }
 export async function enablePush(user: number) {
-  if (!pushSupported()) throw new Error('Web Push requiere un navegador compatible y HTTPS o localhost. En iPhone, instala primero la PWA.');
+  if (!pushSupported()) throw new Error(pushBlockedReason() ?? 'Este navegador no admite notificaciones push.');
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('No se concedió permiso. Puedes cambiarlo en la configuración del navegador.');
   const r = await registration();

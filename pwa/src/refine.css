@@ -1,0 +1,156 @@
+/*
+ * Refinamiento visual. Se carga despues de styles.css y solo ajusta detalles:
+ * tipografia nativa, tamanos minimos legibles, contraste, controles (chips,
+ * selectores, botones, badges) y quita adornos genericos.
+ */
+
+:root {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --muted: #66726a;
+  --ink: #22382f;
+  --ink-soft: #4a5d52;
+  --ring: #bd9447;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Cifras alineadas: precios, montos, tablas y contadores */
+strong, td, .stat-grid strong, .product-card, .offer-card, .nav-count, .badge { font-variant-numeric: tabular-nums; }
+
+h1, h2, h3 { color: var(--ink); }
+h2 { letter-spacing: -0.02em; }
+
+/* Etiquetas: sin mayusculas espaciadas, tamano legible */
+.eyebrow,
+.hero-kicker,
+.workspace-label,
+.section-heading .eyebrow,
+.rights-card .eyebrow,
+.store-card .eyebrow,
+.product-info > .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.workspace-label { margin-top: 44px; font-size: 0.75rem; }
+.brand-sub { text-transform: none; letter-spacing: 0.01em; font-size: 0.62rem; font-weight: 500; }
+.brand-mark, .brand-mark svg { transform: none; }
+.brand-mark { border-radius: 12px; }
+
+/* Portada: menos adornos, texto legible */
+.hero-kicker > span, .spark { display: none; }
+.hero h2 { letter-spacing: -0.03em; }
+.hero h2 em { color: inherit; font-style: italic; }
+.hero p { font-size: 0.92rem; color: var(--ink-soft); }
+.hero-search { border: 1px solid #dfe6d6; box-shadow: none; border-radius: 10px; }
+.hero-search input { font-size: 0.92rem; color: var(--ink); }
+.hero-search button { font-size: 0.85rem; font-weight: 600; border-radius: 7px; padding: 11px 20px; }
+.popular, .popular button { font-size: 0.78rem; }
+.popular button { color: var(--ink-soft); border-bottom-color: #b9c4aa; }
+.hero-sticker { transform: rotate(-3deg); }
+
+/* Filtros de categoria: control segmentado en lugar de chips sueltos */
+.category-tabs {
+  gap: 2px;
+  padding: 3px;
+  background: #eceee6;
+  border-radius: 9px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.category-tabs button {
+  width: auto;
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.category-tabs button:hover { color: var(--ink); background: #f5f6f1; }
+.category-tabs button.active {
+  background: #fff;
+  color: var(--green);
+  font-weight: 600;
+  box-shadow: 0 1px 2px #173f351f, 0 0 0 1px #173f350d;
+}
+
+/* Selectores: flecha propia, misma altura y radio que los campos */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 9px 34px 9px 12px;
+  border: 1px solid #d9e0d0;
+  border-radius: 8px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234a5d52' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+select:hover { border-color: #c5cfba; }
+.sort-label { font-size: 0.8rem; color: var(--muted); }
+.sort-label > svg { display: none; }
+.sort-label select { padding: 7px 32px 7px 11px; border: 1px solid #d9e0d0; background-color: #fff; color: var(--ink); font-size: 0.82rem; max-width: none; }
+.store-picker { font-size: 0.8rem; color: var(--muted); }
+.form select { padding-right: 34px; background-color: #fcfdf9; }
+
+/* Campos de formulario */
+.form label { font-size: 0.82rem; color: var(--ink-soft); }
+.form input, .form select, .form textarea { border-color: #d9e0d0; border-radius: 8px; font-size: 0.9rem; color: var(--ink); }
+.form input:hover, .form textarea:hover { border-color: #c5cfba; }
+input::placeholder, textarea::placeholder { color: #98a194; }
+
+/* Botones: peso firme, radio constante, respuesta al presionar */
+.primary, .secondary { border-radius: 8px; font-size: 0.85rem; font-weight: 600; letter-spacing: -0.005em; }
+.primary { box-shadow: inset 0 1px 0 #ffffff1f, 0 1px 2px #173f3533; }
+.secondary { color: var(--ink); border-color: #d6ddcd; }
+.secondary:hover { border-color: #c5cfba; background: #f6f8f2; }
+.primary:active, .secondary:active, .hero-search button:active, .category-tabs button:active { transform: translateY(1px); }
+.text-button { font-weight: 600; }
+.refresh-button { font-size: 0.8rem; color: var(--ink-soft); border-radius: 8px; }
+
+/* Estados: punto de color y mejor contraste */
+.badge { font-size: 0.74rem; font-weight: 600; padding: 4px 9px 4px 8px; border-radius: 6px; }
+.badge.green { background: #e6f0de; color: #3f6b33; }
+.badge.sand { background: #f6ecd6; color: #86672a; }
+.nav-count { font-weight: 600; border-radius: 999px; min-width: 20px; text-align: center; }
+
+/* Tarjetas de cifras y tablas */
+.stat-grid span { font-size: 0.8rem; color: var(--muted); }
+.stat-grid strong { font-weight: 600; }
+th { letter-spacing: 0; text-transform: none; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+/* Tarjetas de producto: elevacion mas sobria */
+.product-card:hover { transform: none; box-shadow: 0 4px 14px #203b3014; border-color: #d6ddcc; }
+
+/* Aviso flotante */
+.toast { color: var(--ink); font-weight: 500; border-color: #dbe3d0; box-shadow: 0 10px 30px #173f3526; }
+td{color:var(--ink-soft)}
+
+/* La flecha del selector se fija con mas especificidad que los fondos de styles.css */
+select, .sort-label select, .form select, .store-picker select, .profile-switch select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234a5d52' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+
+/* Tamano minimo legible para textos secundarios */
+.notice-row .eyebrow, .auth-story .eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.76rem; font-weight: 600; }
+.notice-row small, .academic, .result-count, .price-line small, .offer-tag, .store-rating span,
+.list-description small, .summary-card small, .live-card .text-button, .rights-card .text-button { font-size: 0.78rem; }
+.rights-card p, .live-card p { font-size: 0.86rem; }
+.offer-tag { letter-spacing: 0; text-transform: none; }
+.offer-tag { background: #fffdf6; color: #7a5f22; font-weight: 600; padding: 4px 9px; border-radius: 6px; box-shadow: 0 1px 2px #0000001a; }
+.offer-info p { color: var(--muted); }
+.category-label { font-size: 0.72rem; font-weight: 600; background: #fffdf6f2; color: var(--ink-soft); border-radius: 6px; box-shadow: 0 1px 2px #0000001a; }
+.favorite { background: #fffffff2; color: var(--ink-soft); box-shadow: 0 1px 2px #0000001a; }
+.mini-avatar { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); flex-shrink: 0; } .review > div:first-child { gap: 10px; }
